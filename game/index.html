@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordbrew — brew words into potions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Wordbrew</h1>
+      <p>Brew words into potions</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer-value">2:30</span>
+        <span class="timer-track"><span class="timer-bar" id="timer-bar"></span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Combo</span>
+        <span class="stat-value" id="combo-value">x1</span>
+        <span class="stat-sub" id="streak-value">—</span>
+      </div>
+      <button class="mute" id="mute-button" type="button" aria-pressed="false">🔊 Sound on</button>
+    </div>
+  </header>
+
+  <p class="message" id="message" role="status"></p>
+
+  <main class="board">
+    <aside class="side left">
+      <section class="card">
+        <h2>Recipe cards</h2>
+        <p class="card-note">Finish a recipe for a bonus.</p>
+        <ul class="recipes" id="recipe-list"></ul>
+      </section>
+      <section class="card shelf-card">
+        <h2>Potion shelf <span class="count" id="brew-count">0</span></h2>
+        <div class="shelf" id="shelf"></div>
+      </section>
+    </aside>
+
+    <section class="center">
+      <p class="chain-hint" id="chain-hint"></p>
+      <div class="brew-line" aria-label="Word being brewed">
+        <span class="brew-word empty" id="brew-word">—</span>
+      </div>
+      <div class="tile-grid" id="tile-grid" role="group" aria-label="Letter tiles"></div>
+      <div class="cauldron" aria-hidden="true">
+        <span class="bubble b1"></span><span class="bubble b2"></span>
+        <span class="bubble b3"></span><span class="bubble b4"></span>
+        <span class="bubble b5"></span><span class="bubble b6"></span>
+        <span class="cauldron-rim"></span>
+      </div>
+      <div class="actions">
+        <button class="action brew" id="brew-button" type="button">Brew it!</button>
+        <button class="action" id="clear-button" type="button">Clear</button>
+        <button class="action" id="swirl-button" type="button">Swirl letters</button>
+      </div>
+      <p class="keys">Click letters or type them · Enter brews · Backspace undoes · Esc clears</p>
+    </section>
+
+    <aside class="side right">
+      <section class="card">
+        <h2>Brew log</h2>
+        <ul class="log" id="brew-log"></ul>
+      </section>
+      <section class="card">
+        <h2>Best potion</h2>
+        <p class="best" id="best-word">—</p>
+      </section>
+      <section class="card">
+        <h2>How scoring works</h2>
+        <ul class="scoring">
+          <li>Rare letters are worth more: Q and Z are 10.</li>
+          <li>Longer words earn a length bonus.</li>
+          <li>Brews in a row raise your combo, up to x2.5.</li>
+          <li>A dud word cools the cauldron: combo back to x1.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div class="overlay" id="howto-overlay">
+  <div class="panel">
+    <p class="panel-kicker">A word game with a twist</p>
+    <h2>Wordbrew</h2>
+    <p class="panel-lede">Nine letters bubble in the cauldron. Brew them into real words
+      and each word becomes a potion on your shelf — but every potion must
+      carry the last letter of the one before it.</p>
+    <ul class="rules">
+      <li><strong>Pick letters</strong> from the cauldron to build a word of 3 letters or more.</li>
+      <li><strong>Press BREW</strong> (or Enter). A real word becomes a potion and scores points.</li>
+      <li><strong>The chain:</strong> your next word must use your last word's final letter. The cauldron always keeps that letter in play — swirl for fresh letters if you need more.</li>
+      <li><strong>Recipes</strong> on the left pay bonus points when you finish them.</li>
+      <li><strong>2:30 on the clock.</strong> Chain brews without a dud to raise your combo.</li>
+    </ul>
+    <p class="panel-note">Rare letters score more. Long words score more. A dud cools the combo.</p>
+    <button class="action brew big" id="start-button" type="button">Start brewing</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="end-overlay">
+  <div class="panel">
+    <p class="panel-kicker">Time's up — the cauldron cools</p>
+    <h2 id="final-title">Brewer</h2>
+    <dl class="final-stats">
+      <div><dt>Final score</dt><dd id="final-score">0</dd></div>
+      <div><dt>Potions brewed</dt><dd id="final-count">0</dd></div>
+      <div><dt>Best potion</dt><dd id="final-best">—</dd></div>
+      <div><dt>Recipes finished</dt><dd id="final-recipes">0 of 3</dd></div>
+    </dl>
+    <button class="action brew big" id="again-button" type="button">Brew again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
